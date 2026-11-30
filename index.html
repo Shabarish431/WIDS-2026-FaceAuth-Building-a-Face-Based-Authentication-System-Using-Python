@@ -1,192 +1,838 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FaceAuth | WiDS Guided Project</title>
-<meta name="description" content="A six-week guided project to build a face-based authentication system with Python and computer vision.">
-<style>
-:root{--bg:#080817;--panel:#111126;--panel2:#171631;--text:#f4f2ff;--muted:#aaa8c8;--purple:#a855f7;--violet:#7c3aed;--cyan:#38bdf8;--border:rgba(175,160,255,.18);--green:#34d399}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#211344 0,transparent 32%),radial-gradient(circle at 90% 25%,#071d43 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
-a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,8,23,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.brand{font-weight:900;letter-spacing:.03em;font-size:1.15rem}.brand span{color:var(--cyan)}
-.navlinks{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}.navlinks a{color:inherit}
-.hero{padding:46px 0 30px}.heroimg{width:100%;border-radius:22px;border:1px solid var(--border);box-shadow:0 20px 80px #34126b55;display:block}
-.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:700;margin:30px 0 12px}
-h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.045em;margin:0 0 18px}
-.gradient{background:linear-gradient(100deg,#c084fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.15rem;max-width:800px;color:#d4d1ec}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
-.stat{background:linear-gradient(145deg,#16152f,#0e0e20);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
-.stat strong{display:block;font-size:1.7rem;color:#d8b4fe}.stat span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
-section{padding:48px 0}.section-title{font-size:2rem;letter-spacing:-.03em;margin:0 0 8px}.section-sub{color:var(--muted);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:linear-gradient(145deg,rgba(24,22,50,.96),rgba(13,13,29,.98));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 10px 35px #0002}
-.card h3{margin:0 0 8px;font-size:1.12rem}.card p{color:var(--muted);margin:0}.icon{font-size:1.5rem;margin-bottom:10px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{border:1px solid var(--border);border-radius:99px;padding:5px 10px;font-size:.78rem;color:#c4b5fd;background:#14142a}
-.timeline{display:grid;gap:12px}
-.week{border:1px solid var(--border);border-radius:18px;background:#101024;overflow:hidden}
-.week>summary{cursor:pointer;list-style:none;padding:18px 20px;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:14px}
-.week>summary::-webkit-details-marker{display:none}
-.weeknum{font-size:.76rem;letter-spacing:.12em;color:#bda4ff;font-weight:800}
-.weektitle{font-weight:750;font-size:1.08rem}.weekdesc{font-size:.88rem;color:var(--muted)}
-.status{font-size:.72rem;border-radius:99px;padding:5px 10px;border:1px solid var(--border);color:var(--muted)}
-.status.ready{color:#86efac;border-color:#34d39955;background:#064e3b33}
-.weekbody{border-top:1px solid var(--border);padding:22px}
-.weekbody h4{margin:16px 0 8px}.weekbody ul{padding-left:20px;color:#d5d3e9}.weekbody li{margin:5px 0}
-.resource{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:9px 0;background:#15152c}
-.resource small{display:block;color:var(--muted);margin-top:2px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:11px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font-weight:700;border:0;cursor:pointer}.btn.secondary{background:#17172e;border:1px solid var(--border);color:#dcd8ff}
-.topic-resource{border:1px solid var(--border);border-radius:14px;background:#13132a;margin:10px 0;overflow:hidden}
-.topic-resource summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font-weight:750}.topic-resource summary::-webkit-details-marker{display:none}
-.topic-resource summary::after{content:"+";font-size:1.4rem;line-height:1;color:#c4b5fd}.topic-resource[open] summary{border-bottom:1px solid var(--border);background:#191837}.topic-resource[open] summary::after{content:"−"}
-.topic-resource small{color:var(--muted);font-weight:400}.topic-links{padding:8px 14px 14px}.topic-links .resource{margin:8px 0}.resource-label{color:#c4b5fd;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
-.callout{border:1px solid #a855f755;background:linear-gradient(110deg,#36165a44,#0b244344);padding:18px;border-radius:16px;margin:20px 0}
-.assignment{background:#0d2022;border-color:#34d39944}
-footer{padding:35px 0 50px;border-top:1px solid var(--border);color:var(--muted);text-align:center}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.navlinks{gap:12px;font-size:.8rem}.week>summary{grid-template-columns:50px 1fr}.status{grid-column:2;justify-self:start}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.hero{padding-top:24px}.week>summary{padding:15px}.weekbody{padding:16px}.resource{align-items:flex-start;flex-direction:column}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceAuth | WiDS Guided Project</title>
+    <meta name="description"
+        content="A six-week guided project to build a face-based authentication system with Python and computer vision.">
+    <style>
+        :root {
+            --bg: #080817;
+            --panel: #111126;
+            --panel2: #171631;
+            --text: #f4f2ff;
+            --muted: #aaa8c8;
+            --purple: #a855f7;
+            --violet: #7c3aed;
+            --cyan: #38bdf8;
+            --border: rgba(175, 160, 255, .18);
+            --green: #34d399
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 15% 0%, #211344 0, transparent 32%), radial-gradient(circle at 90% 25%, #071d43 0, transparent 28%), var(--bg);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.6
+        }
+
+        a {
+            color: #7dd3fc;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .wrap {
+            width: min(1120px, 92%);
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(8, 8, 23, .78);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: .03em;
+            font-size: 1.15rem
+        }
+
+        .brand span {
+            color: var(--cyan)
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 22px;
+            font-size: .9rem;
+            color: var(--muted)
+        }
+
+        .navlinks a {
+            color: inherit
+        }
+
+        .hero {
+            padding: 46px 0 30px
+        }
+
+        .heroimg {
+            width: 100%;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 80px #34126b55;
+            display: block
+        }
+
+        .eyebrow {
+            color: #c4b5fd;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: .75rem;
+            font-weight: 700;
+            margin: 30px 0 12px
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            line-height: 1.02;
+            letter-spacing: -.045em;
+            margin: 0 0 18px
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            max-width: 800px;
+            color: #d4d1ec
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 28px 0
+        }
+
+        .stat {
+            background: linear-gradient(145deg, #16152f, #0e0e20);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.7rem;
+            color: #d8b4fe
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        section {
+            padding: 48px 0
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: -.03em;
+            margin: 0 0 8px
+        }
+
+        .section-sub {
+            color: var(--muted);
+            margin: 0 0 24px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(24, 22, 50, .96), rgba(13, 13, 29, .98));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 10px 35px #0002
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.12rem
+        }
+
+        .card p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px
+        }
+
+        .pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .pill {
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: 5px 10px;
+            font-size: .78rem;
+            color: #c4b5fd;
+            background: #14142a
+        }
+
+        .timeline {
+            display: grid;
+            gap: 12px
+        }
+
+        .week {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: #101024;
+            overflow: hidden
+        }
+
+        .week>summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: 70px 1fr auto;
+            align-items: center;
+            gap: 14px
+        }
+
+        .week>summary::-webkit-details-marker {
+            display: none
+        }
+
+        .weeknum {
+            font-size: .76rem;
+            letter-spacing: .12em;
+            color: #bda4ff;
+            font-weight: 800
+        }
+
+        .weektitle {
+            font-weight: 750;
+            font-size: 1.08rem
+        }
+
+        .weekdesc {
+            font-size: .88rem;
+            color: var(--muted)
+        }
+
+        .status {
+            font-size: .72rem;
+            border-radius: 99px;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            color: var(--muted)
+        }
+
+        .status.ready {
+            color: #86efac;
+            border-color: #34d39955;
+            background: #064e3b33
+        }
+
+        .weekbody {
+            border-top: 1px solid var(--border);
+            padding: 22px
+        }
+
+        .weekbody h4 {
+            margin: 16px 0 8px
+        }
+
+        .weekbody ul {
+            padding-left: 20px;
+            color: #d5d3e9
+        }
+
+        .weekbody li {
+            margin: 5px 0
+        }
+
+        .resource {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 9px 0;
+            background: #15152c
+        }
+
+        .resource small {
+            display: block;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #7c3aed, #2563eb);
+            color: white;
+            font-weight: 700;
+            border: 0;
+            cursor: pointer
+        }
+
+        .btn.secondary {
+            background: #17172e;
+            border: 1px solid var(--border);
+            color: #dcd8ff
+        }
+
+        .topic-resource {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #13132a;
+            margin: 10px 0;
+            overflow: hidden
+        }
+
+        .topic-resource summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            font-weight: 750
+        }
+
+        .topic-resource summary::-webkit-details-marker {
+            display: none
+        }
+
+        .topic-resource summary::after {
+            content: "+";
+            font-size: 1.4rem;
+            line-height: 1;
+            color: #c4b5fd
+        }
+
+        .topic-resource[open] summary {
+            border-bottom: 1px solid var(--border);
+            background: #191837
+        }
+
+        .topic-resource[open] summary::after {
+            content: "−"
+        }
+
+        .topic-resource small {
+            color: var(--muted);
+            font-weight: 400
+        }
+
+        .topic-links {
+            padding: 8px 14px 14px
+        }
+
+        .topic-links .resource {
+            margin: 8px 0
+        }
+
+        .resource-label {
+            color: #c4b5fd;
+            font-size: .76rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            font-weight: 800
+        }
+
+        .callout {
+            border: 1px solid #a855f755;
+            background: linear-gradient(110deg, #36165a44, #0b244344);
+            padding: 18px;
+            border-radius: 16px;
+            margin: 20px 0
+        }
+
+        .assignment {
+            background: #0d2022;
+            border-color: #34d39944
+        }
+
+        footer {
+            padding: 35px 0 50px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center
+        }
+
+        @media(max-width:800px) {
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .navlinks {
+                gap: 12px;
+                font-size: .8rem
+            }
+
+            .week>summary {
+                grid-template-columns: 50px 1fr
+            }
+
+            .status {
+                grid-column: 2;
+                justify-self: start
+            }
+        }
+
+        @media(max-width:560px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .navlinks a:nth-child(2),
+            .navlinks a:nth-child(3) {
+                display: none
+            }
+
+            .hero {
+                padding-top: 24px
+            }
+
+            .week>summary {
+                padding: 15px
+            }
+
+            .weekbody {
+                padding: 16px
+            }
+
+            .resource {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><div class="brand">Face<span>Auth</span></div><nav class="navlinks"><a href="#overview">Overview</a><a href="#github-workflow">GitHub Setup</a><a href="#curriculum">Curriculum</a><a href="#week1">Week 1 Resources</a><a href="#mentor">Mentorship</a></nav></div></header>
-<main class="wrap">
-<div class="hero">
-<img class="heroimg" src="assets/faceauth-banner.png" alt="FaceAuth project banner showing a face authentication interface">
-<div class="eyebrow">Winter in Data Science · Guided Project</div>
-<h1>Build a <span class="gradient">Face Authentication</span> System</h1>
-<p class="lead">Explore Computer Vision, image processing, pretrained Haar face detection and local-feature face recognition as you build a working Python authentication prototype over six weeks.</p>
-<div class="stats">
-<div class="stat"><strong>6</strong><span>Weeks</span></div><div class="stat"><strong>2</strong><span>Core domains</span></div><div class="stat"><strong>5</strong><span>Assignments</span></div><div class="stat"><strong>1</strong><span>Final prototype</span></div>
-</div>
-</div>
+    <header>
+        <div class="wrap nav">
+            <div class="brand">Face<span>Auth</span></div>
+            <nav class="navlinks"><a href="#overview">Overview</a><a href="#github-workflow">GitHub Setup</a><a
+                    href="#curriculum">Curriculum</a><a href="#week1">Week 1 Resources</a><a
+                    href="#mentor">Mentorship</a></nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="hero">
+            <img class="heroimg" src="assets/faceauth-banner.png"
+                alt="FaceAuth project banner showing a face authentication interface">
+            <div class="eyebrow">Winter in Data Science · Guided Project</div>
+            <h1>Build a <span class="gradient">Face Authentication</span> System</h1>
+            <p class="lead">Explore Computer Vision, image processing, pretrained Haar face detection and local-feature
+                face recognition as you build a working Python authentication prototype over six weeks.</p>
+            <div class="stats">
+                <div class="stat"><strong>6</strong><span>Weeks</span></div>
+                <div class="stat"><strong>2</strong><span>Core domains</span></div>
+                <div class="stat"><strong>5</strong><span>Assignments</span></div>
+                <div class="stat"><strong>1</strong><span>Final prototype</span></div>
+            </div>
+        </div>
 
-<section id="overview">
-<h2 class="section-title">Project Overview</h2><p class="section-sub">The big picture: what you're learning and what you'll build.</p>
-<div class="grid">
-<div class="card"><div class="icon">📷</div><h3>What You Are Building</h3><p>A prototype that captures a face through a webcam, detects it with a pretrained Haar cascade, recognizes locally registered users with LBPH matching, and decides whether to grant access.</p></div>
-<div class="card"><div class="icon">🧠</div><h3>Why You Are Learning This</h3><p>Computer Vision powers biometrics, identity verification, image understanding and many real-world applications. Learn how visual data becomes useful information.</p></div>
-<div class="card"><div class="icon">🛠️</div><h3>Technology Stack</h3><p>Python, NumPy, OpenCV, a pretrained Haar face detector, and LBPH face matching. You will not need to train a neural network from scratch.</p><div class="pills"><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">OpenCV</span><span class="pill">Haar Cascade</span><span class="pill">LBPH</span></div></div>
-</div>
-<div class="callout"><strong>Prerequisites:</strong> Basic Python familiarity is helpful but not mandatory. No prior Machine Learning, Deep Learning, or Computer Vision knowledge is required. Resources will guide you through the basics.</div>
-</section>
+        <section id="overview">
+            <h2 class="section-title">Project Overview</h2>
+            <p class="section-sub">The big picture: what you're learning and what you'll build.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">📷</div>
+                    <h3>What You Are Building</h3>
+                    <p>A prototype that captures a face through a webcam, detects it with a pretrained Haar cascade,
+                        recognizes locally registered users with LBPH matching, and decides whether to grant access.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🧠</div>
+                    <h3>Why You Are Learning This</h3>
+                    <p>Computer Vision powers biometrics, identity verification, image understanding and many real-world
+                        applications. Learn how visual data becomes useful information.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🛠️</div>
+                    <h3>Technology Stack</h3>
+                    <p>Python, NumPy, OpenCV, a pretrained Haar face detector, and LBPH face matching. You will not need
+                        to train a neural network from scratch.</p>
+                    <div class="pills"><span class="pill">Python</span><span class="pill">NumPy</span><span
+                            class="pill">OpenCV</span><span class="pill">Haar Cascade</span><span
+                            class="pill">LBPH</span></div>
+                </div>
+            </div>
+            <div class="callout"><strong>Prerequisites:</strong> Basic Python familiarity is helpful but not mandatory.
+                No prior Machine Learning, Deep Learning, or Computer Vision knowledge is required. Resources will guide
+                you through the basics.</div>
+        </section>
 
 
-<section id="github-workflow">
-<h2 class="section-title">Start Here — Set Up Your GitHub Repository</h2>
-<p class="section-sub">Your repository is your project workspace and progress portfolio. Keep your weekly work organized and commit your progress regularly.</p>
-<div class="grid">
-<div class="card"><div class="icon">🗂️</div><h3>1. Create Your Repository</h3><p>Create a GitHub repository named <code>FaceAuth</code> or <code>FaceAuth-WiDS</code>. Use it to maintain all code, notebooks, notes, and weekly assignments for this project.</p></div>
-<div class="card"><div class="icon">📅</div><h3>2. Organize by Week</h3><p>Create folders such as <code>week-01</code>, <code>week-02</code>, etc. Keep each week's assignment, code, experiments, and a short README inside its corresponding folder.</p></div>
-<div class="card"><div class="icon">🚀</div><h3>3. Commit Your Progress</h3><p>Commit your work as you progress—not just at the end. Use meaningful commit messages so your GitHub history reflects what you learned and implemented each week.</p></div>
-</div>
-<div class="callout">
-<strong>Recommended workflow</strong>
-<ol>
-<li>Create your repository and clone it to your computer.</li>
-<li>Complete the week's resources and assignment.</li>
-<li>Add your code, notes, and permitted screenshots to the appropriate week folder.</li>
-<li>Commit your changes with a descriptive message.</li>
-<li>Push your commits to GitHub.</li>
-<li>Continue updating the repository every week and use it for your final submission.</li>
-</ol>
-</div>
-<div class="card">
-<h3>Basic Git commands</h3>
-<pre style="overflow:auto;background:#080817;padding:16px;border-radius:12px;color:#d7caff"><code>git clone &lt;your-repository-url&gt;
+        <section id="github-workflow">
+            <h2 class="section-title">Start Here — Set Up Your GitHub Repository</h2>
+            <p class="section-sub">Your repository is your project workspace and progress portfolio. Keep your weekly
+                work organized and commit your progress regularly.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">🗂️</div>
+                    <h3>1. Create Your Repository</h3>
+                    <p>Create a GitHub repository named <code>FaceAuth</code> or <code>FaceAuth-WiDS</code>. Use it to
+                        maintain all code, notebooks, notes, and weekly assignments for this project.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">📅</div>
+                    <h3>2. Organize by Week</h3>
+                    <p>Create folders such as <code>week-01</code>, <code>week-02</code>, etc. Keep each week's
+                        assignment, code, experiments, and a short README inside its corresponding folder.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🚀</div>
+                    <h3>3. Commit Your Progress</h3>
+                    <p>Commit your work as you progress—not just at the end. Use meaningful commit messages so your
+                        GitHub history reflects what you learned and implemented each week.</p>
+                </div>
+            </div>
+            <div class="callout">
+                <strong>Recommended workflow</strong>
+                <ol>
+                    <li>Create your repository and clone it to your computer.</li>
+                    <li>Complete the week's resources and assignment.</li>
+                    <li>Add your code, notes, and permitted screenshots to the appropriate week folder.</li>
+                    <li>Commit your changes with a descriptive message.</li>
+                    <li>Push your commits to GitHub.</li>
+                    <li>Continue updating the repository every week and use it for your final submission.</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h3>Basic Git commands</h3>
+                <pre style="overflow:auto;background:#080817;padding:16px;border-radius:12px;color:#d7caff"><code>git clone &lt;your-repository-url&gt;
 cd FaceAuth
 
 # After completing your weekly work
 git add .
 git commit -m "Complete Week 1 image processing assignment"
 git push</code></pre>
-<p>Use commit messages that describe what changed, for example: <code>add grayscale and resize operations</code>, <code>complete week 2 face detection</code>, or <code>fix webcam frame processing</code>.</p>
-</div>
-<div class="callout assignment"><strong>Important:</strong> Do not upload private facial images, biometric data, passwords, API keys, or other sensitive information to a public repository. Use consent-based sample data and keep sensitive files out of GitHub.</div>
-</section>
+                <p>Use commit messages that describe what changed, for example:
+                    <code>add grayscale and resize operations</code>, <code>complete week 2 face detection</code>, or
+                    <code>fix webcam frame processing</code>.
+                </p>
+            </div>
+            <div class="callout assignment"><strong>Important:</strong> Do not upload private facial images, biometric
+                data, passwords, API keys, or other sensitive information to a public repository. Use consent-based
+                sample data and keep sensitive files out of GitHub.</div>
+        </section>
 
-<section id="curriculum">
-<h2 class="section-title">6-Week Learning Roadmap</h2><p class="section-sub">Expand a week to see the topics and milestone. Week 1 resources are available now; future weeks are marked as planned.</p>
-<div class="timeline">
-<details class="week" open>
-<summary><span class="weeknum">WEEK 01</span><div><div class="weektitle">Python, NumPy & OpenCV Foundations</div><div class="weekdesc">Python basics · arrays · image representation · image manipulation</div></div><span class="status ready">Resources ready</span></summary>
-<div class="weekbody" id="week1">
-<h4>Topics</h4><ul><li>Python fundamentals: variables, loops, functions, lists and dictionaries</li><li>NumPy arrays and basic operations</li><li>Images as arrays of pixels; RGB, BGR and grayscale</li><li>Introduction to OpenCV</li><li>Reading, displaying, saving, resizing and cropping images</li></ul>
-<h4>Learning Resources</h4>
-<p class="section-sub">Select a topic to reveal a short official reference and a video lesson. Start with one resource per topic; use the others when you need more help.</p>
+        <section id="curriculum">
+            <h2 class="section-title">6-Week Learning Roadmap</h2>
+            <p class="section-sub">Expand a week to see the topics and milestone. For each topic there is one reading and one video resource, use the method which you prefer. 
+                Generally I would recommend to watch the videos and while coding use the documentation.
+                 Week 1 resources are available now;
+                future weeks are marked as planned.</p>
+            <div class="timeline">
+                <details class="week" open>
+                    <summary><span class="weeknum">WEEK 01</span>
+                        <div>
+                            <div class="weektitle">Python, NumPy & OpenCV Foundations</div>
+                            <div class="weekdesc">Python basics · arrays · image representation · image manipulation
+                            </div>
+                        </div><span class="status ready">Resources ready</span>
+                    </summary>
+                    <div class="weekbody" id="week1">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Python fundamentals: variables, loops, functions, lists and dictionaries</li>
+                            <li>NumPy arrays and basic operations</li>
+                            <li>Introduction to OpenCV</li>
+                            <li>Images as arrays of pixels; RGB, BGR and grayscale</li>
+                            <li>Reading, displaying, saving, resizing and cropping images</li>
+                        </ul>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">Select a topic to reveal a short official reference and a video lesson.
+                            Start with one resource per topic; use the others when you need more help.</p>
 
-<details class="topic-resource">
-<summary><span>Python fundamentals <small>Variables, loops, functions, lists and dictionaries</small></span></summary>
-<div class="topic-links">
-<div class="resource"><div><span class="resource-label">Official documentation</span><strong>Python Tutorial</strong><small>Core syntax, control flow, functions and data structures.</small></div><a class="btn secondary" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Read docs ↗</a></div>
-<div class="resource"><div><span class="resource-label">YouTube lesson</span><strong>Learn Python — Full Course for Beginners</strong><small>freeCodeCamp’s beginner-friendly full course.</small></div><a class="btn" href="https://www.youtube.com/watch?v=rfscVS0vtbw" target="_blank" rel="noopener">Watch video ↗</a></div>
-</div>
-</details>
+                        <details class="topic-resource">
+                            <summary><span>Python fundamentals <small>Variables, loops, functions, lists and
+                                        dictionaries</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>Python
+                                            Tutorial</strong><small>Core syntax, control flow, functions and data
+                                            structures.</small></div><a class="btn secondary"
+                                        href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Read
+                                        docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>Learn Python — Full
+                                            Course for Beginners</strong><small>freeCodeCamp’s beginner-friendly full
+                                            course.</small></div><a class="btn"
+                                        href="https://www.youtube.com/watch?v=rfscVS0vtbw" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
 
-<details class="topic-resource">
-<summary><span>NumPy arrays &amp; operations <small>Array creation, shapes, indexing, slicing and element-wise operations</small></span></summary>
-<div class="topic-links">
-<div class="resource"><div><span class="resource-label">Official documentation</span><strong>NumPy Quickstart</strong><small>Learn arrays, indexing, shapes and common operations from NumPy’s documentation.</small></div><a class="btn secondary" href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" rel="noopener">Read docs ↗</a></div>
-<div class="resource"><div><span class="resource-label">YouTube lesson</span><strong>Python NumPy Tutorial for Beginners</strong><small>Arrays, slicing, maths, reshaping and practical examples.</small></div><a class="btn" href="https://www.youtube.com/watch?v=QUT1VHiLmmI" target="_blank" rel="noopener">Watch video ↗</a></div>
-</div>
-</details>
+                        <details class="topic-resource">
+                            <summary><span>NumPy arrays &amp; operations <small>Array creation, shapes, indexing,
+                                        slicing and element-wise operations</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>NumPy
+                                            Quickstart</strong><small>Learn arrays, indexing, shapes and common
+                                            operations from NumPy’s documentation.</small></div><a class="btn secondary"
+                                        href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank"
+                                        rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>Python NumPy Tutorial
+                                            for Beginners</strong><small>Arrays, slicing, maths, reshaping and practical
+                                            examples.</small></div><a class="btn"
+                                        href="https://www.youtube.com/watch?v=QUT1VHiLmmI" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
 
-<details class="topic-resource">
-<summary><span>Images as arrays &amp; colour spaces <small>Pixels, BGR, RGB and grayscale images</small></span></summary>
-<div class="topic-links">
-<div class="resource"><div><span class="resource-label">Official documentation</span><strong>OpenCV — Changing Colorspaces</strong><small>Understand BGR, grayscale and HSV conversion with <code>cv.cvtColor()</code>.</small></div><a class="btn secondary" href="https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html" target="_blank" rel="noopener">Read docs ↗</a></div>
-<div class="resource"><div><span class="resource-label">YouTube lesson</span><strong>OpenCV Course — Full Tutorial with Python</strong><small>A broad introduction to practical computer-vision concepts in Python.</small></div><a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o" target="_blank" rel="noopener">Watch video ↗</a></div>
-</div>
-</details>
+                        <details class="topic-resource">
+                            <summary><span>Images as arrays &amp; colour spaces <small>Pixels, BGR, RGB and grayscale
+                                        images.(Watch the video from 0:00 to 1:12:52)</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>OpenCV —
+                                            Changing Colorspaces</strong><small>Understand BGR, grayscale and HSV
+                                            conversion with <code>cv.cvtColor()</code>.</small></div><a
+                                        class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><span class="resource-label"></span><strong>OpenCV Course — Full
+                                            Tutorial with Python</strong><small>A broad introduction to practical
+                                            computer-vision concepts in Python.</small></div><a class="btn"
+                                        href="https://www.youtube.com/watch?v=oXlwWbU8l2o" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
 
-<details class="topic-resource">
-<summary><span>OpenCV image I/O <small>Read, display and save images with OpenCV</small></span></summary>
-<div class="topic-links">
-<div class="resource"><div><span class="resource-label">Official documentation</span><strong>OpenCV — Getting Started with Images</strong><small>Use <code>imread</code>, <code>imshow</code> and <code>imwrite</code> in Python.</small></div><a class="btn secondary" href="https://docs.opencv.org/4.x/db/deb/tutorial_display_image.html" target="_blank" rel="noopener">Read docs ↗</a></div>
-<div class="resource"><div><span class="resource-label">YouTube lesson</span><strong>Image Processing with Python &amp; OpenCV — Image Basics</strong><small>Image basics, colour-channel conversion, resizing and cropping.</small></div><a class="btn" href="https://www.youtube.com/watch?v=mqGI_Fej-ho" target="_blank" rel="noopener">Watch video ↗</a></div>
-</div>
-</details>
+                        <div class="callout assignment"><strong>Assignment 1 — Image Processing Basics</strong>
+                            <ul>
+                                <li>Read and display an image.</li>
+                                <li>Print its shape and data type.</li>
+                                <li>Convert it to grayscale.</li>
+                                <li>Resize and crop a region of interest.</li>
+                                <li>Apply one additional transformation.</li>
+                                <li>Save the processed outputs.</li>
+                            </ul><strong>Checkpoint:</strong> Explain image arrays, grayscale conversion, resizing vs
+                            cropping, slicing and BGR color order.
+                        </div>
+                    </div>
+                </details>
+                <details class="week">
+                    <summary><span class="weeknum">WEEK 02</span>
+                        <div>
+                            <div class="weektitle">Image Processing & Face Detection</div>
+                            <div class="weekdesc">Preprocessing · filters · pretrained detectors · bounding boxes</div>
+                        </div><span class="status">Coming soon</span>
+                    </summary>
+                    <div class="weekbody">
+                        <h4>Planned topics</h4>
+                        <ul>
+                            <li>Image preprocessing and enhancement</li>
+                            <li>Filtering and noise</li>
+                            <li>Face detection concepts</li>
+                            <li>Pretrained face detectors</li>
+                            <li>Bounding boxes and detection results</li>
+                        </ul>
+                        <p><strong>Milestone:</strong> Detect and draw bounding boxes around faces in static images.</p>
+                    </div>
+                </details>
+                <details class="week">
+                    <summary><span class="weeknum">WEEK 03</span>
+                        <div>
+                            <div class="weektitle">Webcam Processing & Facial Recognition</div>
+                            <div class="weekdesc">Video frames · face detection vs recognition · embeddings</div>
+                        </div><span class="status">Coming soon</span>
+                    </summary>
+                    <div class="weekbody">
+                        <h4>Planned topics</h4>
+                        <ul>
+                            <li>Webcam access and video frames</li>
+                            <li>Real-time processing</li>
+                            <li>Face detection vs face recognition</li>
+                            <li>Facial representations and embeddings</li>
+                            <li>Pretrained recognition models</li>
+                        </ul>
+                        <p><strong>Milestone:</strong> Recognize registered identities in a webcam feed.</p>
+                    </div>
+                </details>
+                <details class="week">
+                    <summary><span class="weeknum">WEEK 04</span>
+                        <div>
+                            <div class="weektitle">Similarity Matching & Authentication Logic</div>
+                            <div class="weekdesc">Embeddings · similarity · thresholds · unknown users</div>
+                        </div><span class="status">Coming soon</span>
+                    </summary>
+                    <div class="weekbody">
+                        <h4>Planned topics</h4>
+                        <ul>
+                            <li>Facial representations</li>
+                            <li>Similarity and distance measures</li>
+                            <li>Threshold selection</li>
+                            <li>User registration and verification</li>
+                            <li>False acceptance and false rejection</li>
+                        </ul>
+                        <p><strong>Milestone:</strong> Implement core matching and authentication logic.</p>
+                    </div>
+                </details>
+                <details class="week">
+                    <summary><span class="weeknum">WEEK 05</span>
+                        <div>
+                            <div class="weektitle">Integrating FaceAuth</div>
+                            <div class="weekdesc">Registration workflow · complete pipeline · UI · edge cases</div>
+                        </div><span class="status">Coming soon</span>
+                    </summary>
+                    <div class="weekbody">
+                        <h4>Planned topics</h4>
+                        <ul>
+                            <li>Integrating detection and recognition</li>
+                            <li>Registration workflow</li>
+                            <li>Authentication pipeline</li>
+                            <li>User feedback and error handling</li>
+                            <li>Optional basic interface</li>
+                        </ul>
+                        <p><strong>Milestone:</strong> Complete an end-to-end authentication prototype.</p>
+                    </div>
+                </details>
+                <details class="week">
+                    <summary><span class="weeknum">WEEK 06</span>
+                        <div>
+                            <div class="weektitle">Testing, Evaluation & Final Demonstration</div>
+                            <div class="weekdesc">Robustness · evaluation · limitations · privacy · final demo</div>
+                        </div><span class="status">Coming soon</span>
+                    </summary>
+                    <div class="weekbody">
+                        <h4>Planned topics</h4>
+                        <ul>
+                            <li>Testing and debugging</li>
+                            <li>Lighting, camera angle and distance</li>
+                            <li>Performance evaluation</li>
+                            <li>False acceptance and false rejection</li>
+                            <li>Limitations, privacy and ethics</li>
+                            <li>Documentation and presentation</li>
+                        </ul>
+                        <p><strong>Milestone:</strong> Final demonstration and project report.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
 
-<details class="topic-resource">
-<summary><span>Resize, crop &amp; transform images <small>Resize and crop images, then explore geometric transformations</small></span></summary>
-<div class="topic-links">
-<div class="resource"><div><span class="resource-label">Official documentation</span><strong>OpenCV — Geometric Transformations</strong><small>Resize, translate, rotate and transform images with OpenCV.</small></div><a class="btn secondary" href="https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html" target="_blank" rel="noopener">Read docs ↗</a></div>
-<div class="resource"><div><span class="resource-label">YouTube lesson</span><strong>How to Resize and Crop an Image</strong><small>A focused OpenCV-Python tutorial for beginners.</small></div><a class="btn" href="https://www.youtube.com/watch?v=OIpkInCELLc" target="_blank" rel="noopener">Watch video ↗</a></div>
-</div>
-</details>
-<div class="callout assignment"><strong>Assignment 1 — Image Processing Basics</strong><ul><li>Read and display an image.</li><li>Print its shape and data type.</li><li>Convert it to grayscale.</li><li>Resize and crop a region of interest.</li><li>Apply one additional transformation.</li><li>Save the processed outputs.</li></ul><strong>Checkpoint:</strong> Explain image arrays, grayscale conversion, resizing vs cropping, slicing and BGR color order.</div>
-</div>
-</details>
-<details class="week"><summary><span class="weeknum">WEEK 02</span><div><div class="weektitle">Image Processing & Face Detection</div><div class="weekdesc">Preprocessing · filters · pretrained detectors · bounding boxes</div></div><span class="status">Coming soon</span></summary><div class="weekbody"><h4>Planned topics</h4><ul><li>Image preprocessing and enhancement</li><li>Filtering and noise</li><li>Face detection concepts</li><li>Pretrained face detectors</li><li>Bounding boxes and detection results</li></ul><p><strong>Milestone:</strong> Detect and draw bounding boxes around faces in static images.</p></div></details>
-<details class="week"><summary><span class="weeknum">WEEK 03</span><div><div class="weektitle">Webcam Processing & Facial Recognition</div><div class="weekdesc">Video frames · face detection vs recognition · embeddings</div></div><span class="status">Coming soon</span></summary><div class="weekbody"><h4>Planned topics</h4><ul><li>Webcam access and video frames</li><li>Real-time processing</li><li>Face detection vs face recognition</li><li>Facial representations and embeddings</li><li>Pretrained recognition models</li></ul><p><strong>Milestone:</strong> Recognize registered identities in a webcam feed.</p></div></details>
-<details class="week"><summary><span class="weeknum">WEEK 04</span><div><div class="weektitle">Similarity Matching & Authentication Logic</div><div class="weekdesc">Embeddings · similarity · thresholds · unknown users</div></div><span class="status">Coming soon</span></summary><div class="weekbody"><h4>Planned topics</h4><ul><li>Facial representations</li><li>Similarity and distance measures</li><li>Threshold selection</li><li>User registration and verification</li><li>False acceptance and false rejection</li></ul><p><strong>Milestone:</strong> Implement core matching and authentication logic.</p></div></details>
-<details class="week"><summary><span class="weeknum">WEEK 05</span><div><div class="weektitle">Integrating FaceAuth</div><div class="weekdesc">Registration workflow · complete pipeline · UI · edge cases</div></div><span class="status">Coming soon</span></summary><div class="weekbody"><h4>Planned topics</h4><ul><li>Integrating detection and recognition</li><li>Registration workflow</li><li>Authentication pipeline</li><li>User feedback and error handling</li><li>Optional basic interface</li></ul><p><strong>Milestone:</strong> Complete an end-to-end authentication prototype.</p></div></details>
-<details class="week"><summary><span class="weeknum">WEEK 06</span><div><div class="weektitle">Testing, Evaluation & Final Demonstration</div><div class="weekdesc">Robustness · evaluation · limitations · privacy · final demo</div></div><span class="status">Coming soon</span></summary><div class="weekbody"><h4>Planned topics</h4><ul><li>Testing and debugging</li><li>Lighting, camera angle and distance</li><li>Performance evaluation</li><li>False acceptance and false rejection</li><li>Limitations, privacy and ethics</li><li>Documentation and presentation</li></ul><p><strong>Milestone:</strong> Final demonstration and project report.</p></div></details>
-</div>
-</section>
+        <section id="mentor">
+            <h2 class="section-title">How the Mentorship Works</h2>
+            <p class="section-sub">A resource-driven guided project. Learn independently, implement, and ask for help
+                when blocked.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">📚</div>
+                    <h3>Learn from Resources</h3>
+                    <p>Follow the curated weekly resources. Focus on understanding and running the examples, not
+                        consuming every link.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">💻</div>
+                    <h3>Implement Weekly</h3>
+                    <p>Complete the assignment and experiment beyond the tutorial. Keep your code organized and document
+                        what you learn.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🙋</div>
+                    <h3>Doubt-Solving & Checkpoints</h3>
+                    <p>Mentor support is available for clarifying concepts, troubleshooting, and reviewing progress at
+                        weekly checkpoints.</p>
+                </div>
+            </div>
+            <div class="callout"><strong>Suggested workload:</strong> Approximately 5–7 hours per week. Work at your own
+                pace, but aim to complete the weekly checkpoint before moving forward.</div>
+        </section>
 
-<section id="mentor">
-<h2 class="section-title">How the Mentorship Works</h2><p class="section-sub">A resource-driven guided project. Learn independently, implement, and ask for help when blocked.</p>
-<div class="grid">
-<div class="card"><div class="icon">📚</div><h3>Learn from Resources</h3><p>Follow the curated weekly resources. Focus on understanding and running the examples, not consuming every link.</p></div>
-<div class="card"><div class="icon">💻</div><h3>Implement Weekly</h3><p>Complete the assignment and experiment beyond the tutorial. Keep your code organized and document what you learn.</p></div>
-<div class="card"><div class="icon">🙋</div><h3>Doubt-Solving & Checkpoints</h3><p>Mentor support is available for clarifying concepts, troubleshooting, and reviewing progress at weekly checkpoints.</p></div>
-</div>
-<div class="callout"><strong>Suggested workload:</strong> Approximately 5–7 hours per week. Work at your own pace, but aim to complete the weekly checkpoint before moving forward.</div>
-</section>
-
-<section>
-<h2 class="section-title">Final Project Outcome</h2><p class="section-sub">At the end of the programme, you should be able to demonstrate a working educational FaceAuth prototype.</p>
-<div class="grid">
-<div class="card"><h3>✓ User Registration</h3><p>Register a small set of users and store facial representations locally.</p></div>
-<div class="card"><h3>✓ Face Detection & Recognition</h3><p>Capture webcam frames, detect faces, and identify known users.</p></div>
-<div class="card"><h3>✓ Authentication Decision</h3><p>Compare representations and produce an Access Granted / Access Denied result.</p></div>
-</div>
-<div class="callout"><strong>Privacy note:</strong> Face data is sensitive biometric information. Use only consent-based images, do not commit face images or embeddings to public repositories, and treat this prototype as educational—not production security.</div>
-</section>
-</main>
-<footer><div class="wrap">FaceAuth · Winter in Data Science · Guided Project<br><small>Curriculum status: Week 1 resources available; Weeks 2–6 planned.</small></div></footer>
+        <section>
+            <h2 class="section-title">Final Project Outcome</h2>
+            <p class="section-sub">At the end of the programme, you should be able to demonstrate a working educational
+                FaceAuth prototype.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>✓ User Registration</h3>
+                    <p>Register a small set of users and store facial representations locally.</p>
+                </div>
+                <div class="card">
+                    <h3>✓ Face Detection & Recognition</h3>
+                    <p>Capture webcam frames, detect faces, and identify known users.</p>
+                </div>
+                <div class="card">
+                    <h3>✓ Authentication Decision</h3>
+                    <p>Compare representations and produce an Access Granted / Access Denied result.</p>
+                </div>
+            </div>
+            <div class="callout"><strong>Privacy note:</strong> Face data is sensitive biometric information. Use only
+                consent-based images, do not commit face images or embeddings to public repositories, and treat this
+                prototype as educational—not production security.</div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">FaceAuth · Winter in Data Science · Guided Project<br><small>Curriculum status: Week 1
+                resources available; Weeks 2–6 planned.</small></div>
+    </footer>
 </body>
+
 </html>
