@@ -468,7 +468,7 @@
         <div class="wrap nav">
             <div class="brand">Face<span>Auth</span></div>
             <nav class="navlinks"><a href="#overview">Overview</a><a href="#github-workflow">GitHub Setup</a><a
-                    href="#curriculum">Curriculum</a><a href="#week1">Week 1 Resources</a><a
+                    href="#curriculum">6 Week Resources</a><a
                     href="#mentor">Mentorship</a></nav>
         </div>
     </header>
@@ -496,7 +496,8 @@
                     <div class="icon">📷</div>
                     <h3>What You Are Building</h3>
                     <p>A prototype that captures a face through a webcam, detects it with a pretrained Haar cascade,
-                        recognizes locally registered users with LBPH matching, and decides whether to grant access.</p>
+                        recognizes locally registered users using FaceNet512 embeddings through DeepFace, and decides
+                        whether to grant access.</p>
                 </div>
                 <div class="card">
                     <div class="icon">🧠</div>
@@ -507,11 +508,12 @@
                 <div class="card">
                     <div class="icon">🛠️</div>
                     <h3>Technology Stack</h3>
-                    <p>Python, NumPy, OpenCV, a pretrained Haar face detector, and LBPH face matching. You will not need
+                    <p>Python, NumPy, OpenCV, OpenCV for webcam handling, and DeepFace with the FaceNet512 recognition
+                        model. You will not need
                         to train a neural network from scratch.</p>
                     <div class="pills"><span class="pill">Python</span><span class="pill">NumPy</span><span
                             class="pill">OpenCV</span><span class="pill">Haar Cascade</span><span
-                            class="pill">LBPH</span></div>
+                            class="pill">FaceNet512</span></div>
                 </div>
             </div>
             <div class="callout"><strong>Prerequisites:</strong> Basic Python familiarity is helpful but not mandatory.
@@ -571,15 +573,19 @@ git push</code></pre>
             </div>
             <div class="callout assignment"><strong>Important:</strong> Do not upload private facial images, biometric
                 data, passwords, API keys, or other sensitive information to a public repository. Use consent-based
-                sample data and keep sensitive files out of GitHub.</div>
+                sample data and keep sensitive files out of GitHub.
+                you can use .gitignore as text file which contains the name of the files which are not required to be committed</div>
+            <div class="callout assignment"><strong>Bonus:</strong> To understand more about github you can watch the
+                youtube videos.
+                The most useful commands and required commands are already shared above.</div>
         </section>
 
         <section id="curriculum">
             <h2 class="section-title">6-Week Learning Roadmap</h2>
-            <p class="section-sub">Expand a week to see the topics and milestone. For each topic there is one reading and one video resource, use the method which you prefer. 
+            <p class="section-sub">Expand a week to see the topics and milestone. For each topic there is one reading
+                and one video resource, use the method which you prefer.
                 Generally I would recommend to watch the videos and while coding use the documentation.
-                 Week 1 resources are available now;
-                future weeks are marked as planned.</p>
+                Weeks 1–6 resources are available. Follow the video timestamps listed inside each topic dropdown.<strong>All the best</strong></p>
             <div class="timeline">
                 <details class="week" open>
                     <summary><span class="weeknum">WEEK 01</span>
@@ -646,7 +652,7 @@ git push</code></pre>
 
                         <details class="topic-resource">
                             <summary><span>Images as arrays &amp; colour spaces <small>Pixels, BGR, RGB and grayscale
-                                        images.(Watch the video from 0:00 to 1:12:52)</small></span></summary>
+                                        images. (Watch the OpenCV course from 0:00 to 1:12:53)</small></span></summary>
                             <div class="topic-links">
                                 <div class="resource">
                                     <div><span class="resource-label"></span><strong>OpenCV —
@@ -683,96 +689,740 @@ git push</code></pre>
                     <summary><span class="weeknum">WEEK 02</span>
                         <div>
                             <div class="weektitle">Image Processing & Face Detection</div>
-                            <div class="weekdesc">Preprocessing · filters · pretrained detectors · bounding boxes</div>
-                        </div><span class="status">Coming soon</span>
+                            <div class="weekdesc">Image preprocessing · filtering and noise · enhancement and contrast ·
+                                object detection · Haar Cascade · bounding boxes</div>
+                        </div><span class="status ready">Resources ready</span>
                     </summary>
                     <div class="weekbody">
-                        <h4>Planned topics</h4>
+                        <h4>Topics</h4>
                         <ul>
-                            <li>Image preprocessing and enhancement</li>
-                            <li>Filtering and noise</li>
-                            <li>Face detection concepts</li>
-                            <li>Pretrained face detectors</li>
-                            <li>Bounding boxes and detection results</li>
+                            <li>Image preprocessing</li>
+                            <li>filtering and noise</li>
+                            <li>enhancement and contrast</li>
+                            <li>object detection</li>
+                            <li>Haar Cascade</li>
+                            <li>bounding boxes</li>
                         </ul>
-                        <p><strong>Milestone:</strong> Detect and draw bounding boxes around faces in static images.</p>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">For each topic, use the reading and video links provided. Follow the
+                            specified timestamps; you do not need to watch the entire video.</p>
+                        <details class="topic-resource">
+                            <summary><span>Image preprocessing <small>Preparing images for reliable
+                                        detection</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Changing Color Spaces</strong><small>Grayscale and color-space
+                                            conversion.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Watch the color-space
+                                            lesson from 1:12:53–1:23:10.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Noise and image filtering <small>Smoothing and reducing unwanted image
+                                        noise</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Smoothing Images</strong><small>Averaging, Gaussian, median
+                                            and bilateral filters.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Watch the blurring and
+                                            filtering lesson from 1:31:03–1:44:27.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Image enhancement and contrast <small>Histograms and
+                                        thresholding</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Histogram Equalization</strong><small>Understand histogram
+                                            equalization and contrast improvement.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/d5/daf/tutorial_py_histogram_equalization.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Histogram computation
+                                            2:01:43–2:15:22; thresholding 2:15:22–2:26:27.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Introduction to object detection <small>Understanding detection outputs and
+                                        image regions</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Cascade Classifier Tutorial</strong><small>An introduction to
+                                            pretrained cascade detectors and detection results.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Haar Cascade face-detection
+                                            section: 2:35:25–2:49:05.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Face detection using pretrained models <small>Using a pretrained detector on
+                                        static images</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Cascade Classifier</strong><small>Loading a cascade XML file
+                                            and calling detectMultiScale().</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Haar Cascade face
+                                            detection: 2:35:25–2:49:05.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Bounding boxes and detection parameters <small>Drawing rectangles, counting
+                                        faces and tuning detections</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Drawing Functions</strong><small>Rectangle and text drawing
+                                            functions for annotating detections.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/dc/da5/tutorial_py_drawing_functions.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Drawing shapes and text:
+                                            0:20:21–0:31:55. This section is within the Week 1 assigned video range;
+                                            apply these drawing functions to annotate detected faces.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="callout"><strong>Video timeline:</strong> Week 1 covers 0:00–1:12:53 of the
+                            freeCodeCamp OpenCV course. For Week 2, watch only these relevant sections: color spaces
+                            (1:12:53–1:23:10), blurring and filtering (1:31:03–1:44:27), histogram computation
+                            (2:01:43–2:15:22), thresholding (2:15:22–2:26:27), and Haar Cascade face detection
+                            (2:35:25–2:49:05). Drawing shapes and text (0:20:21–0:31:55) falls within the Week 1
+                            assigned video range; use those functions when adding bounding boxes and face counts.</div>
+                        <div class="callout"><strong>Bonus:</strong> You can watch the complete video it would be helpful but not mandatory tho.</div>
+                        <div class="callout"><strong>Implementation note:</strong> Haar Cascade's
+                            <code>detectMultiScale()</code> returns face bounding boxes, not confidence scores. Explore
+                            <code>scaleFactor</code> and <code>minNeighbors</code> to understand how detection results
+                            change.
+                        </div>
+                        <div class="callout assignment"><strong>Assignment 2 — Image-Based Face Detection</strong>
+                            <ul>
+                                <li>Take an image as input.</li>
+                                <li>Detect all faces present in the image using a pretrained face detector.</li>
+                                <li>Draw bounding boxes around detected faces.</li>
+                                <li>Display the number of faces detected.</li>
+                                <li>Handle images where no faces are detected.</li>
+                            </ul><strong>Checkpoint:</strong> Successfully detect faces in static images under different
+                            conditions.
+                        </div>
                     </div>
                 </details>
                 <details class="week">
                     <summary><span class="weeknum">WEEK 03</span>
                         <div>
-                            <div class="weektitle">Webcam Processing & Facial Recognition</div>
-                            <div class="weekdesc">Video frames · face detection vs recognition · embeddings</div>
-                        </div><span class="status">Coming soon</span>
+                            <div class="weektitle">Real-Time Computer Vision & Facial Recognition</div>
+                            <div class="weekdesc">Webcam processing · real-time frames · detection vs recognition ·
+                                facial embeddings · pretrained FaceNet model</div>
+                        </div><span class="status ready">Resources ready</span>
                     </summary>
                     <div class="weekbody">
-                        <h4>Planned topics</h4>
+                        <h4>Topics</h4>
                         <ul>
-                            <li>Webcam access and video frames</li>
-                            <li>Real-time processing</li>
-                            <li>Face detection vs face recognition</li>
-                            <li>Facial representations and embeddings</li>
-                            <li>Pretrained recognition models</li>
+                            <li>Webcam processing</li>
+                            <li>real-time frames</li>
+                            <li>detection vs recognition</li>
+                            <li>facial embeddings</li>
+                            <li>pretrained FaceNet model</li>
                         </ul>
-                        <p><strong>Milestone:</strong> Recognize registered identities in a webcam feed.</p>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">For each topic, use the reading and video links provided. Follow the
+                            specified timestamps; you do not need to watch the entire video.</p>
+                        <details class="topic-resource">
+                            <summary><span>Webcam access and video frames <small>Capturing frames using
+                                        OpenCV</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Getting Started with Videos</strong><small>VideoCapture,
+                                            reading frames and displaying video.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>freeCodeCamp — OpenCV Course</strong><small>Use the English webcam
+                                            tutorial to learn frame capture and camera access; Week 1 does not require
+                                            webcam processing.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Real-time video processing <small>Processing frames
+                                        continuously</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Getting Started with Videos</strong><small>Frame loops,
+                                            waitKey() and releasing the camera.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Nicholas Renotte — OpenCV Webcam Tutorial</strong><small>English
+                                            walkthrough of webcam capture and live frames.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=FygLqV15TxQ" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Face detection vs face recognition <small>Understanding the difference
+                                        between locating and identifying a face</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Official README</strong><small>Overview of face detection,
+                                            recognition and supported models.</small></div>
+                                    <a class="btn secondary" href="https://github.com/serengil/deepface" target="_blank"
+                                        rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>Visual demonstration of
+                                            FaceNet-based face recognition.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Facial representations and embeddings <small>Converting a face into a
+                                        numerical vector</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Representation module</strong><small>How DeepFace extracts
+                                            face embeddings with represent().</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/representation.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>What Are Vector Embeddings?</strong><small>Introductory explanation of
+                                            vector embeddings; focus on the face-embedding concept.</small></div>
+                                    <a class="btn" href="https://youtu.be/OYialFo7Qo4" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Pretrained facial recognition models <small>Using FaceNet512 through
+                                        DeepFace</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Official README</strong><small>Supported recognition models
+                                            and model usage.</small></div>
+                                    <a class="btn secondary" href="https://github.com/serengil/deepface" target="_blank"
+                                        rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>FaceNet recognition
+                                            demonstration.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="callout"><strong>Video timeline:</strong> For this week, watch the English webcam
+                            tutorial for live frame capture and use the DeepFace/FaceNet demonstration to understand
+                            pretrained face recognition. Week 1 covers static-image fundamentals, not the webcam
+                            assignment.</div>
+                        <div class="callout"><strong>Implementation choice:</strong> Use DeepFace with
+                            <code>Facenet512</code> embeddings. Do not implement LBPH for this project. Keep the model
+                            and embedding configuration consistent in Weeks 3–5.
+                        </div>
+                        <div class="callout assignment"><strong>Assignment 3 — Real-Time Face Recognition</strong>
+                            <ul>
+                                <li>Access the webcam and read frames continuously.</li>
+                                <li>Detect faces in each frame.</li>
+                                <li>Extract facial embeddings using DeepFace with the FaceNet512 model.</li>
+                                <li>Recognize individuals from a small collection of registered users.</li>
+                                <li>Display the recognized person's name or “Unknown”.</li>
+                            </ul><strong>Checkpoint:</strong> Recognize registered individuals through a live webcam
+                            feed.
+                        </div>
                     </div>
                 </details>
                 <details class="week">
                     <summary><span class="weeknum">WEEK 04</span>
                         <div>
                             <div class="weektitle">Similarity Matching & Authentication Logic</div>
-                            <div class="weekdesc">Embeddings · similarity · thresholds · unknown users</div>
-                        </div><span class="status">Coming soon</span>
+                            <div class="weekdesc">Face embeddings · Euclidean distance · cosine similarity · thresholds
+                                · registration · verification</div>
+                        </div><span class="status ready">Resources ready</span>
                     </summary>
                     <div class="weekbody">
-                        <h4>Planned topics</h4>
+                        <h4>Topics</h4>
                         <ul>
-                            <li>Facial representations</li>
-                            <li>Similarity and distance measures</li>
-                            <li>Threshold selection</li>
-                            <li>User registration and verification</li>
-                            <li>False acceptance and false rejection</li>
+                            <li>Face embeddings</li>
+                            <li>Euclidean distance</li>
+                            <li>cosine similarity</li>
+                            <li>thresholds</li>
+                            <li>registration</li>
+                            <li>verification</li>
                         </ul>
-                        <p><strong>Milestone:</strong> Implement core matching and authentication logic.</p>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">For each topic, use the reading and video links provided. Follow the
+                            specified timestamps; you do not need to watch the entire video.</p>
+                        <details class="topic-resource">
+                            <summary><span>Understanding face embeddings <small>Face vectors and what they
+                                        represent</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Representation module</strong><small>Embedding extraction
+                                            and representation output.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/representation.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>What Are Vector Embeddings?</strong><small>Conceptual introduction to
+                                            embeddings.</small></div>
+                                    <a class="btn" href="https://youtu.be/OYialFo7Qo4" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Comparing facial representations <small>Distance between two face
+                                        embeddings</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Verification module</strong><small>Verification and distance
+                                            metrics supported by DeepFace.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/verification.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>FaceNet-based comparison
+                                            demonstration.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Euclidean distance and cosine similarity <small>Understanding and
+                                        implementing distance measures</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>Scikit-learn — Pairwise Metrics</strong><small>Pairwise distance and
+                                            similarity measures.</small></div>
+                                    <a class="btn secondary" href="https://scikit-learn.org/stable/modules/metrics.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Cosine Similarity Explained</strong><small>English video lessons on
+                                            cosine similarity.</small></div>
+                                    <a class="btn" href="https://youtu.be/e9U0QAFbfLI" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Similarity thresholds <small>Deciding whether two faces match</small></span>
+                            </summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Verification module</strong><small>Model-specific thresholds
+                                            and verification results.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/verification.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>Use as a visual reference;
+                                            determine thresholds through your own validation data.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Registration and verification logic <small>Registering users and matching
+                                        against stored embeddings</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Recognition module</strong><small>Database-based face
+                                            recognition workflow.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/recognition.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — Real-time Recognition Demo</strong><small>Official DeepFace
+                                            real-time recognition demonstration.</small></div>
+                                    <a class="btn" href="https://youtu.be/YjYIMs5ZOfc" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>False acceptance and false rejection <small>Understanding authentication
+                                        errors</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>NIST — Face Recognition Technology Evaluation</strong><small>Evaluation
+                                            of face-recognition performance and error rates.</small></div>
+                                    <a class="btn secondary" href="https://pages.nist.gov/frvt/html/frvt11.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>NIST — Face Recognition Evaluation</strong><small>English search for
+                                            NIST evaluation explainers.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="callout"><strong>Video timeline:</strong> Use the FaceNet demonstration to
+                            understand the embedding-comparison stage. Then follow the DeepFace verification
+                            documentation to implement distance metrics and model-specific thresholds for your own
+                            registered users.</div>
+                        <div class="callout"><strong>Bonus:</strong>You can watch the complete video it will be helpful
+                            but not mandatory</div>
+                        <div class="callout"><strong>Important:</strong> A smaller distance means a closer match. Do not
+                            copy an arbitrary threshold from another model; validate the threshold with your own sample
+                            images.</div>
+                        <div class="callout assignment"><strong>Assignment 4 — Authentication Logic</strong>
+                            <ul>
+                                <li>Register new users and collect their face images.</li>
+                                <li>Generate and store their FaceNet512 embeddings.</li>
+                                <li>Compare a captured face embedding with registered embeddings using cosine distance
+                                    or Euclidean distance.</li>
+                                <li>Choose and test a matching threshold.</li>
+                                <li>Grant or deny access based on the matching result.</li>
+                                <li>Handle unknown users appropriately.</li>
+                            </ul><strong>Checkpoint:</strong> Build the core authentication logic and test it on
+                            multiple registered and unregistered users.
+                        </div>
                     </div>
                 </details>
                 <details class="week">
                     <summary><span class="weeknum">WEEK 05</span>
                         <div>
-                            <div class="weektitle">Integrating FaceAuth</div>
-                            <div class="weekdesc">Registration workflow · complete pipeline · UI · edge cases</div>
-                        </div><span class="status">Coming soon</span>
+                            <div class="weektitle">Integrating the Authentication System</div>
+                            <div class="weekdesc">Detection and recognition integration · registration workflow ·
+                                authentication pipeline · modular code · error handling · user feedback</div>
+                        </div><span class="status ready">Resources ready</span>
                     </summary>
                     <div class="weekbody">
-                        <h4>Planned topics</h4>
+                        <h4>Topics</h4>
                         <ul>
-                            <li>Integrating detection and recognition</li>
-                            <li>Registration workflow</li>
-                            <li>Authentication pipeline</li>
-                            <li>User feedback and error handling</li>
-                            <li>Optional basic interface</li>
+                            <li>Detection and recognition integration</li>
+                            <li>registration workflow</li>
+                            <li>authentication pipeline</li>
+                            <li>modular code</li>
+                            <li>error handling</li>
+                            <li>user feedback</li>
                         </ul>
-                        <p><strong>Milestone:</strong> Complete an end-to-end authentication prototype.</p>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">For each topic, use the reading and video links provided. Follow the
+                            specified timestamps; you do not need to watch the entire video.</p>
+                        <details class="topic-resource">
+                            <summary><span>Integrating detection and recognition <small>Combining webcam frames with
+                                        FaceNet embeddings</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Official README</strong><small>DeepFace API overview and
+                                            supported operations.</small></div>
+                                    <a class="btn secondary" href="https://github.com/serengil/deepface" target="_blank"
+                                        rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>FaceNet-based recognition
+                                            demonstration.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Registration workflow <small>Organizing registered users and reference
+                                        images</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Recognition module</strong><small>Database structure and
+                                            recognition workflow.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface/blob/master/deepface/modules/recognition.py"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — Real-time Recognition Demo</strong><small>Demonstrates
+                                            database-backed real-time recognition.</small></div>
+                                    <a class="btn" href="https://youtu.be/YjYIMs5ZOfc" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Authentication pipeline <small>From webcam capture to access
+                                        decision</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>DeepFace — Stream and Recognition</strong><small>Real-time stream
+                                            functionality and database-based recognition.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://github.com/serengil/deepface#real-time-video-analysis"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>Reference for the complete
+                                            recognition flow.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Python project structure <small>Organizing code into reusable modules and
+                                        functions</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>Python — Modules</strong><small>Organizing Python code into
+                                            modules.</small></div>
+                                    <a class="btn secondary" href="https://docs.python.org/3/tutorial/modules.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Python Modules and Packages</strong><small>English lessons on modules
+                                            and packages.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=HGOBQPFzWKo" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Error handling and edge cases <small>Handling missing frames, no face and
+                                        multiple faces</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>Python — Errors and Exceptions</strong><small>Exceptions and error
+                                            handling.</small></div>
+                                    <a class="btn secondary" href="https://docs.python.org/3/tutorial/errors.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Python Exception Handling</strong><small>English lesson on try/except
+                                            and robust code.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=NIWwJbo-9_8" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>User feedback and optional interface <small>Displaying Access Granted and
+                                        Access Denied</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OpenCV — Drawing Functions</strong><small>Drawing labels, rectangles
+                                            and status messages.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.opencv.org/4.x/dc/da5/tutorial_py_drawing_functions.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>OpenCV — Drawing Shapes & Text</strong><small>The drawing-shapes
+                                            section (0:20:21–0:31:55) is within the Week 1 assigned video range. Apply
+                                            those functions to display authentication labels and status messages; no
+                                            additional video is required for this topic.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=oXlwWbU8l2o&t=1221s"
+                                        target="_blank" rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="callout"><strong>Video timeline:</strong> Use the English webcam tutorial for camera
+                            capture and the DeepFace real-time recognition documentation for integrating frame
+                            processing, embedding extraction and authentication. This week focuses on combining the
+                            components into one application.</div>
+                        <div class="callout"><strong>Implementation guidance:</strong> Separate registration, embedding
+                            generation, matching and webcam display into functions or modules. Keep registered face data
+                            local and out of public GitHub repositories.</div>
+                        <div class="callout assignment"><strong>Assignment 5 — Complete FaceAuth Application</strong>
+                            <ul>
+                                <li>Capture images through a webcam.</li>
+                                <li>Detect faces and generate FaceNet512 embeddings.</li>
+                                <li>Authenticate registered users against stored embeddings.</li>
+                                <li>Display “Access Granted” for authorized users.</li>
+                                <li>Display “Access Denied” for unknown users.</li>
+                                <li>Handle no-face and multiple-face cases.</li>
+                            </ul><strong>Checkpoint:</strong> Build a functional end-to-end face authentication system.
+                        </div>
                     </div>
                 </details>
                 <details class="week">
                     <summary><span class="weeknum">WEEK 06</span>
                         <div>
                             <div class="weektitle">Testing, Evaluation & Final Demonstration</div>
-                            <div class="weekdesc">Robustness · evaluation · limitations · privacy · final demo</div>
-                        </div><span class="status">Coming soon</span>
+                            <div class="weekdesc">Testing and debugging · lighting and camera conditions · performance
+                                evaluation · false acceptance/rejection · privacy and ethics · documentation</div>
+                        </div><span class="status ready">Resources ready</span>
                     </summary>
                     <div class="weekbody">
-                        <h4>Planned topics</h4>
+                        <h4>Topics</h4>
                         <ul>
                             <li>Testing and debugging</li>
-                            <li>Lighting, camera angle and distance</li>
-                            <li>Performance evaluation</li>
-                            <li>False acceptance and false rejection</li>
-                            <li>Limitations, privacy and ethics</li>
-                            <li>Documentation and presentation</li>
+                            <li>lighting and camera conditions</li>
+                            <li>performance evaluation</li>
+                            <li>false acceptance/rejection</li>
+                            <li>privacy and ethics</li>
+                            <li>documentation</li>
                         </ul>
-                        <p><strong>Milestone:</strong> Final demonstration and project report.</p>
+                        <h4>Learning Resources</h4>
+                        <p class="section-sub">For each topic, use the reading and video links provided. Follow the
+                            specified timestamps; you do not need to watch the entire video.</p>
+                        <details class="topic-resource">
+                            <summary><span>Testing and debugging <small>Testing each stage and recording
+                                        failures</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>Python — unittest</strong><small>Python's built-in testing
+                                            framework.</small></div>
+                                    <a class="btn secondary" href="https://docs.python.org/3/library/unittest.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Python Unit Testing</strong><small>English introduction to unit
+                                            testing.</small></div>
+                                    <a class="btn" href="https://youtu.be/YjYIMs5ZOfc" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Lighting, camera angle and distance <small>Testing recognition in varied
+                                        conditions</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>NIST — Face Recognition Technology
+                                            Evaluation</strong><small>Performance evaluation and effects of image
+                                            conditions.</small></div>
+                                    <a class="btn secondary" href="https://pages.nist.gov/frvt/html/frvt11.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>DeepFace — FaceNet Demo</strong><small>Use the recognition
+                                            demonstration as an optional visual reference while testing your own system
+                                            under different conditions.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Performance evaluation <small>Measuring false acceptance and false
+                                        rejection</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>Scikit-learn — Classification Metrics</strong><small>Evaluation
+                                            concepts and metrics.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://scikit-learn.org/stable/modules/model_evaluation.html"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>NIST — Face Recognition Evaluation</strong><small>English video
+                                            resources on recognition evaluation.</small></div>
+                                    <a class="btn" href="https://youtu.be/vB1I5vWgTQg" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Limitations, privacy and ethics <small>Responsible handling of biometric
+                                        information</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>OAIC — Facial Recognition Privacy Guide</strong><small>Privacy risks
+                                            and responsible use of facial recognition.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/facial-recognition-technology-a-guide-to-assessing-the-privacy-risks"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>Facial Recognition and Privacy</strong><small>English explainer on
+                                            privacy and ethical considerations.</small></div>
+                                    <a class="btn" href="https://youtu.be/YjYIMs5ZOfc" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="topic-resource">
+                            <summary><span>Documentation and presentation <small>Preparing the final report and
+                                        demonstration</small></span></summary>
+                            <div class="topic-links">
+                                <div class="resource">
+                                    <div><strong>GitHub — About READMEs</strong><small>Writing a clear project
+                                            README.</small></div>
+                                    <a class="btn secondary"
+                                        href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+                                        target="_blank" rel="noopener">Read docs ↗</a>
+                                </div>
+                                <div class="resource">
+                                    <div><strong>How to Write a Good README</strong><small>English tutorial on project
+                                            documentation.</small></div>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank"
+                                        rel="noopener">Watch video ↗</a>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="callout"><strong>Video timeline:</strong> No new mandatory video sections are
+                            required this week. Use the linked recognition demonstration as an optional reference; spend
+                            most of the week testing, debugging, documenting and preparing the final demonstration.
+                        </div>
+                        <div class="callout"><strong>Privacy reminder:</strong> Use images only with consent. Do not
+                            upload facial images or embeddings to a public repository. This is an educational prototype,
+                            not production-grade security.</div>
+                        <div class="callout assignment"><strong>Final Assignment — FaceAuth Demonstration</strong>
+                            <ul>
+                                <li>Demonstrate a working face authentication system.</li>
+                                <li>Show the user registration mechanism.</li>
+                                <li>Authenticate registered users and handle unknown users.</li>
+                                <li>Test under different lighting conditions, camera angles and distances.</li>
+                                <li>Submit a brief report describing implementation, testing, limitations and results.
+                                </li>
+                                <li>Submit source code and a final demonstration.</li>
+                            </ul><strong>Checkpoint:</strong> Demonstrate the complete authentication pipeline and
+                            explain how face detection, embedding extraction, matching and authentication work together.
+                        </div>
                     </div>
                 </details>
             </div>
@@ -828,10 +1478,271 @@ git push</code></pre>
                 consent-based images, do not commit face images or embeddings to public repositories, and treat this
                 prototype as educational—not production security.</div>
         </section>
+        <!-- Special Thank You Section -->
+        <section id="thank-you" class="thank-you-section">
+            <div class="thank-you-card">
+                <div class="thank-you-glow"></div>
+
+                <div class="thank-you-content">
+                    <div class="thank-you-icon">💜</div>
+
+                    <p class="thank-you-label">THE END OF THE JOURNEY</p>
+
+                    <h2>
+                        Thank <span>You!</span>
+                    </h2>
+
+                    <p class="thank-you-message">
+                        Thank you for being a part of this journey!
+                        Six weeks of learning, experimenting, debugging
+                        and building something amazing.
+                    </p>
+
+                    <div class="thank-you-divider"></div>
+
+                    <p class="thank-you-note">
+                        Keep learning. Keep building. Keep exploring.
+                        <br>
+                        The best projects begin with curiosity.
+                    </p>
+
+                    <div class="thank-you-footer">
+                        Made with <button class="heart heart-button" type="button" onclick="celebrate()"
+                            aria-label="Click for a surprise">♥</button> for WiDS
+                    </div>
+                    <div id="surprise-message" class="surprise-message" aria-live="polite">
+                        <h3>You're Amazing! 💜</h3>
+                        <p>Thank you for being part of this journey. The world needs more curious minds like yours!</p>
+                        <strong>Keep building amazing things! 🚀</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .thank-you-section {
+                padding: 65px 0 80px;
+                text-align: center;
+            }
+
+            .thank-you-card {
+                position: relative;
+                overflow: hidden;
+                max-width: 850px;
+                margin: auto;
+                padding: 65px 25px;
+                border: 1px solid rgba(168, 85, 247, .35);
+                border-radius: 26px;
+                background: linear-gradient(135deg,
+                        #17132f,
+                        #101b35,
+                        #20113a);
+                box-shadow: 0 15px 60px rgba(124, 58, 237, .15);
+            }
+
+            .thank-you-glow {
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                top: -150px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #a855f7;
+                filter: blur(130px);
+                opacity: .25;
+            }
+
+            .thank-you-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .thank-you-icon {
+                font-size: 3rem;
+                margin-bottom: 15px;
+                animation: thankPulse 2s infinite;
+            }
+
+            .thank-you-label {
+                color: #c4b5fd;
+                font-size: .75rem;
+                font-weight: 800;
+                letter-spacing: .22em;
+            }
+
+            .thank-you-card h2 {
+                font-size: clamp(2.8rem, 7vw, 4.5rem);
+                margin: 12px 0;
+                letter-spacing: -.05em;
+            }
+
+            .thank-you-card h2 span {
+                background: linear-gradient(100deg, #c084fc, #38bdf8);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+
+            .thank-you-message {
+                max-width: 580px;
+                margin: 18px auto;
+                color: #d4d1ec;
+                font-size: 1.05rem;
+            }
+
+            .thank-you-divider {
+                width: 75px;
+                height: 3px;
+                margin: 28px auto;
+                border-radius: 10px;
+                background: linear-gradient(90deg, #a855f7, #38bdf8);
+            }
+
+            .thank-you-note {
+                color: #c4b5fd;
+                line-height: 1.9;
+            }
+
+            .thank-you-footer {
+                margin-top: 35px;
+                color: #aaa8c8;
+                font-size: .9rem;
+            }
+
+            .heart {
+                color: #f472b6;
+                display: inline-block;
+                animation: heartbeat 1s infinite;
+            }
+
+            .heart-button {
+                border: 0;
+                padding: 0 4px;
+                background: transparent;
+                font: inherit;
+                font-size: 1.5rem;
+                line-height: 1;
+                cursor: pointer;
+                vertical-align: middle;
+                transition: transform .25s ease;
+            }
+
+            .heart-button:hover {
+                transform: scale(1.4);
+            }
+
+            .heart-button:focus-visible {
+                outline: 2px solid #c084fc;
+                outline-offset: 4px;
+                border-radius: 4px;
+            }
+
+            .surprise-message {
+                display: none;
+                max-width: 520px;
+                margin: 24px auto 0;
+                padding: 22px;
+                border: 1px solid rgba(168, 85, 247, .55);
+                border-radius: 18px;
+                background: rgba(33, 22, 61, .92);
+                animation: surprisePop .45s ease both;
+            }
+
+            .surprise-message.show {
+                display: block;
+            }
+
+            .surprise-message h3 {
+                margin: 0 0 10px;
+                color: #e9a8ff;
+                font-size: 1.5rem;
+            }
+
+            .surprise-message p {
+                margin: 0 0 12px;
+                color: #ddd6fe;
+            }
+
+            .surprise-message strong {
+                color: #c4b5fd;
+            }
+
+            .celebration-particle {
+                position: fixed;
+                z-index: 9999;
+                pointer-events: none;
+                font-size: 22px;
+                animation: floatUp 2.4s ease-out forwards;
+            }
+
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) scale(.6) rotate(0deg);
+                    opacity: 1;
+                }
+
+                100% {
+                    transform: translateY(-240px) scale(1.35) rotate(300deg);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes surprisePop {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px) scale(.96);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            @keyframes heartbeat {
+                50% {
+                    transform: scale(1.4);
+                }
+            }
+
+            @keyframes thankPulse {
+                50% {
+                    transform: translateY(-7px);
+                }
+            }
+
+            @media(max-width: 560px) {
+                .thank-you-card {
+                    padding: 45px 20px;
+                }
+            }
+        </style>
+        <script>
+            function celebrate() {
+                const message = document.getElementById("surprise-message");
+                message.classList.add("show");
+
+                const symbols = ["💜", "💖", "💕", "✨", "💗", "🎉"];
+                const heartButton = document.querySelector(".heart-button");
+                const rect = heartButton.getBoundingClientRect();
+
+                for (let i = 0; i < 35; i++) {
+                    const particle = document.createElement("span");
+                    particle.className = "celebration-particle";
+                    particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    particle.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 240) + "px";
+                    particle.style.top = (rect.top + window.scrollY + (Math.random() - 0.5) * 80) + "px";
+                    particle.style.animationDelay = (Math.random() * 0.6) + "s";
+
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 3200);
+                }
+            }
+        </script>
     </main>
     <footer>
-        <div class="wrap">FaceAuth · Winter in Data Science · Guided Project<br><small>Curriculum status: Week 1
-                resources available; Weeks 2–6 planned.</small></div>
+        <div class="wrap">FaceAuth · Winter in Data Science · Guided Project<br><small>Curriculum status: Resources
+                available for Weeks 1–6.</small></div>
     </footer>
 </body>
 
